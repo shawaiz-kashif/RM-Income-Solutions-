@@ -43,7 +43,7 @@ const CONNECTION_TYPES = [
 
 export default function ConnectionTypes() {
   return (
-    <section className="bg-white py-20">
+    <section id="services" className="bg-paper py-20">
       <div className="auto-container">
         <h2 className="text-center text-3xl font-bold text-ink sm:text-4xl text-balance">
           Choose your connection
@@ -58,7 +58,7 @@ export default function ConnectionTypes() {
           {CONNECTION_TYPES.map(({ title, image, text, cta }) => (
             <div
               key={title}
-              className="group overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-ink/10 transition-shadow duration-300 hover:shadow-xl"
+              className="group overflow-hidden rounded-2xl bg-surface ring-1 ring-ink/10 transition-all duration-300 hover:-translate-y-1 hover:ring-main/25"
             >
               <div className="relative aspect-[430/290] w-full overflow-hidden">
                 <Image
@@ -75,7 +75,7 @@ export default function ConnectionTypes() {
                 <p className="mt-2 text-sm leading-relaxed text-ink-soft">{text}</p>
 
                 <a href="#pricing" className="mt-5 flex items-center gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-main-dim text-white transition-transform duration-300 group-hover:translate-x-1">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-main text-paper transition-transform duration-300 group-hover:translate-x-1">
                     <ArrowIcon className="h-4 w-4" />
                   </span>
                   <span className="text-xs font-bold uppercase tracking-widest text-ink-soft">

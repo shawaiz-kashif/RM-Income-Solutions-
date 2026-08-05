@@ -7,7 +7,6 @@ const NAV_LINKS = [
   { href: "#home", label: "Home" },
   { href: "#services", label: "Services" },
   { href: "#pricing", label: "Pricing" },
-  { href: "#how-it-works", label: "How it works" },
   { href: "#faq", label: "FAQ" },
   { href: "#contact", label: "Contact" },
 ];
@@ -43,18 +42,20 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-white shadow-md py-1.5" : "bg-white/95 py-3"
+      className={`fixed inset-x-0 top-0 z-50 border-b border-ink/[0.06] backdrop-blur-xl transition-all duration-300 ${
+        scrolled ? "bg-paper/95 py-1.5 shadow-lg shadow-black/20" : "bg-paper/80 py-3"
       }`}
     >
       <div className="auto-container flex items-center justify-between gap-4">
-        {/* Left slot: fixed width w-80, matches the right slot below so the
-            nav in between lands at the true horizontal center. */}
-        <div className="flex w-80 items-center">
-          <a href="#home" className="relative block h-28 w-80">
+        {/* Left slot: content-sized on mobile so it never crowds out the
+            hamburger/phone icons; only locks to a fixed w-80 at lg+, where
+            it needs to match the right slot's width for the nav-centering
+            trick below. */}
+        <div className="flex w-auto shrink-0 items-center lg:w-80">
+          <a href="#home" className="relative block h-14 w-44 shrink-0 sm:h-16 sm:w-52 lg:h-28 lg:w-80">
             <Image
-              src="/voltix-logo-cropped.svg"
-              alt="Voltix"
+              src="/voltex-logo.png"
+              alt="Voltex Comm Inc"
               fill
               priority
               className="object-contain object-left"
@@ -67,7 +68,7 @@ export default function Header() {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-semibold text-ink hover:text-main-dim transition-colors whitespace-nowrap"
+              className="text-sm font-semibold text-ink-soft hover:text-main transition-colors whitespace-nowrap"
             >
               {link.label}
             </a>
@@ -78,12 +79,12 @@ export default function Header() {
         <div className="hidden w-80 items-center justify-end lg:flex">
           <a
             href={PHONE.href}
-            className="group relative flex shrink-0 items-center gap-3 overflow-hidden rounded-full bg-main-dim pl-4 pr-6 py-3 text-white shadow-lg shadow-main-dim/30 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-main-dim/40 hover:brightness-110"
+            className="group relative flex shrink-0 items-center gap-3 overflow-hidden rounded-full bg-main pl-4 pr-6 py-3 text-paper shadow-lg shadow-main/20 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-main/30 hover:bg-main-light"
           >
             <span className="relative flex h-9 w-9 shrink-0 items-center justify-center">
-              <span className="absolute inset-0 rounded-full bg-white/30 animate-ping" aria-hidden />
-              <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-white/15">
-                <PhoneIcon className="h-4 w-4 text-white" />
+              <span className="absolute inset-0 rounded-full bg-paper/20 animate-ping" aria-hidden />
+              <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-paper/15">
+                <PhoneIcon className="h-4 w-4 text-paper" />
               </span>
             </span>
             <span className="text-sm font-bold uppercase tracking-widest whitespace-nowrap">
@@ -92,13 +93,13 @@ export default function Header() {
           </a>
         </div>
 
-        <div className="flex items-center gap-3 lg:hidden">
+        <div className="flex shrink-0 items-center gap-3 lg:hidden">
           <a
             href={PHONE.href}
             aria-label={`Call Voltix at ${PHONE.display}`}
-            className="relative flex h-11 w-11 items-center justify-center rounded-full bg-main-dim text-white shadow-md shadow-main-dim/30"
+            className="relative flex h-11 w-11 items-center justify-center rounded-full bg-main text-paper shadow-md shadow-main/20"
           >
-            <span className="absolute inset-0 rounded-full bg-white/30 animate-ping" aria-hidden />
+            <span className="absolute inset-0 rounded-full bg-paper/20 animate-ping" aria-hidden />
             <PhoneIcon className="relative h-[18px] w-[18px]" />
           </a>
 
@@ -116,7 +117,7 @@ export default function Header() {
       </div>
 
       {mobileOpen && (
-        <div className="lg:hidden border-t border-ink/10 bg-white">
+        <div className="lg:hidden border-t border-ink/10 bg-paper">
           <nav className="auto-container flex flex-col py-4">
             {NAV_LINKS.map((link) => (
               <a

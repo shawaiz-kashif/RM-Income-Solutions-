@@ -43,7 +43,7 @@ export default function Testimonials() {
   const [active, setActive] = useState(0);
 
   return (
-    <section className="bg-white py-24">
+    <section className="bg-paper py-24">
       <div className="auto-container">
         <h2 className="text-center text-3xl font-bold text-ink sm:text-4xl text-balance">
           Award-winning broadband!
@@ -54,8 +54,8 @@ export default function Testimonials() {
             <div
               key={t.title}
               onMouseEnter={() => setActive(i)}
-              className={`rounded-2xl border p-8 transition-all ${
-                active === i ? "border-main shadow-xl" : "border-ink/10"
+              className={`rounded-2xl border bg-surface p-8 transition-all ${
+                active === i ? "border-main shadow-xl shadow-main/10" : "border-ink/10"
               }`}
             >
               <Stars rating={t.rating} />

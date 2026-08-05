@@ -1,4 +1,4 @@
-import HeroLaptop from "./HeroLaptop";
+import ContactForm from "./ContactForm";
 
 export default function Hero() {
   return (
@@ -6,45 +6,55 @@ export default function Hero() {
       id="home"
       className="relative overflow-hidden bg-paper pt-48 pb-24 lg:pt-56 lg:pb-32"
     >
-      {/* Bold organic blobs on white, matching the reference template's
-          pattern but in Voltix's own green/violet palette. */}
+      {/* Ambient glow + faint grid texture, matching the reference site's
+          hero treatment: ellipse radial gradients, not solid shapes. */}
       <div
-        className="animate-blob-float pointer-events-none absolute -top-32 -right-40 h-[420px] w-[420px] bg-accent/90 sm:h-[520px] sm:w-[520px]"
-        style={{ borderRadius: "42% 58% 65% 35% / 45% 45% 55% 55%" }}
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 70% 50% at 20% 30%, rgba(16,185,129,0.10) 0%, transparent 70%), radial-gradient(ellipse 60% 50% at 80% 70%, rgba(6,182,212,0.08) 0%, transparent 60%)",
+        }}
         aria-hidden
       />
-      <div
-        className="animate-blob-float-slow pointer-events-none absolute -bottom-16 -left-16 h-40 w-40 bg-main sm:h-52 sm:w-52"
-        style={{ borderRadius: "58% 42% 35% 65% / 55% 40% 60% 45%" }}
-        aria-hidden
-      />
+      <div className="bg-grid-texture pointer-events-none absolute inset-0" aria-hidden />
 
-      <div className="auto-container relative grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+      <div className="auto-container relative grid items-start gap-12 lg:grid-cols-[1fr_460px]">
         <div>
           <h1 className="text-4xl font-bold leading-tight text-ink sm:text-5xl lg:text-6xl text-balance">
-            Get Ultra Fast Unlimited Speed Internet
+            Get Ultra Fast <span className="text-main">Unlimited Speed</span> Internet
           </h1>
+          <div className="mt-5 flex items-baseline gap-2">
+            <span className="text-base text-ink-soft">Plans starting at</span>
+            <span className="text-5xl font-black tracking-tight text-main sm:text-6xl">$35</span>
+            <span className="text-lg font-medium text-ink-soft">/mo</span>
+          </div>
           <p className="mt-6 max-w-lg text-lg text-ink-soft">
             Ethical, sustainable internet provider. Shop our range of internet
             packages to find the one that&apos;s right for you.
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
             <a
-              href="#contact"
-              className="rounded-full bg-main-dim px-8 py-4 text-sm font-bold text-white transition-all hover:brightness-110"
+              href="#pricing"
+              className="rounded-full bg-main px-8 py-4 text-sm font-bold text-paper transition-all hover:-translate-y-0.5 hover:bg-main-light"
             >
               Find your area
             </a>
             <a
               href="#services"
-              className="rounded-full border border-ink/15 px-8 py-4 text-sm font-bold text-ink transition-colors hover:border-main-dim hover:text-main-dim"
+              className="rounded-full border border-ink/15 px-8 py-4 text-sm font-bold text-ink transition-colors hover:border-ink/30 hover:bg-ink/5"
             >
               Our Service
             </a>
           </div>
+          <a
+            href="tel:+12176684400"
+            className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-ink-soft transition-colors hover:text-main"
+          >
+            Prefer to call? +1 217-668-4400
+          </a>
         </div>
 
-        <HeroLaptop />
+        <ContactForm variant="flashy" />
       </div>
     </section>
   );

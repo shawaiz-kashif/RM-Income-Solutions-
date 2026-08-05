@@ -35,7 +35,7 @@ const ROWS = [
 
 export default function SpeedTable() {
   return (
-    <section className="bg-surface py-24">
+    <section className="bg-paper py-24">
       <div className="auto-container">
         <h2 className="text-center text-3xl font-bold text-ink sm:text-4xl text-balance">
           Download times, by speed
@@ -45,11 +45,11 @@ export default function SpeedTable() {
           file by file.
         </p>
 
-        <div className="mt-12 overflow-hidden rounded-2xl border border-ink/10 bg-white shadow-sm">
+        <div className="mt-12 overflow-hidden rounded-2xl border border-ink/10 bg-surface shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] border-collapse text-sm">
               <thead>
-                <tr className="bg-main-dim text-white">
+                <tr className="bg-main text-paper">
                   <th className="px-6 py-4 text-left font-bold">File</th>
                   {SPEEDS.map((speed) => (
                     <th key={speed} className="px-6 py-4 text-left font-bold tabular-nums whitespace-nowrap">
@@ -62,7 +62,7 @@ export default function SpeedTable() {
                 {ROWS.map((row, i) => (
                   <tr
                     key={row.file}
-                    className={`border-t border-ink/10 ${i % 2 === 1 ? "bg-surface/50" : ""}`}
+                    className={`border-t border-ink/10 ${i % 2 === 1 ? "bg-white/[0.02]" : ""}`}
                   >
                     <td className="px-6 py-4">
                       <span className="font-semibold text-ink">{row.file}</span>

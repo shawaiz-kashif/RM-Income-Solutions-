@@ -1,5 +1,3 @@
-import ContactForm from "./ContactForm";
-
 const QUICK_CONTACT = [
   {
     label: "CALL US",
@@ -18,9 +16,23 @@ const QUICK_CONTACT = [
   },
 ];
 
+function PhoneIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
+      <path
+        d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"
+        stroke="currentColor"
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export default function ContactStrip() {
   return (
-    <section id="contact" className="bg-surface py-20">
+    <section id="contact" className="bg-paper py-20">
       <div className="auto-container">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-bold text-ink sm:text-4xl text-balance">
@@ -33,16 +45,46 @@ export default function ContactStrip() {
         </div>
 
         <div className="mt-12 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-          <ContactForm />
+          <div className="relative flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-ink/10 bg-surface p-10 text-center">
+            <div
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(90deg, rgba(16,185,129,0.08), transparent, rgba(6,182,212,0.08))",
+              }}
+              aria-hidden
+            />
+            <h3 className="relative text-2xl font-bold text-ink sm:text-3xl">
+              Ready to <span className="text-main">Upgrade</span> Your Internet?
+            </h3>
+            <p className="relative mt-3 max-w-md text-sm text-ink-soft sm:text-base">
+              Plans starting at $35/mo. No contracts. Check availability now.
+            </p>
+            <div className="relative mt-7 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="tel:+12176684400"
+                className="inline-flex items-center gap-2.5 rounded-full bg-main px-7 py-3.5 text-sm font-bold text-paper transition-all hover:-translate-y-0.5 hover:bg-main-light"
+              >
+                <PhoneIcon className="h-4 w-4" />
+                +1 217-668-4400
+              </a>
+              <a
+                href="#pricing"
+                className="inline-flex items-center gap-2 rounded-full border border-ink/15 px-7 py-3.5 text-sm font-bold text-ink transition-colors hover:border-ink/30 hover:bg-ink/5"
+              >
+                Check Availability →
+              </a>
+            </div>
+          </div>
 
           <div className="flex flex-col gap-6">
             {QUICK_CONTACT.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
-                className="rounded-2xl bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
+                className="rounded-2xl border border-ink/10 bg-surface p-6 transition-colors hover:border-main/25"
               >
-                <p className="text-xs font-bold uppercase tracking-widest text-main-dim">
+                <p className="text-xs font-bold uppercase tracking-widest text-main">
                   {item.label}
                 </p>
                 <p className="mt-2 text-base font-semibold text-ink">
@@ -51,9 +93,9 @@ export default function ContactStrip() {
               </a>
             ))}
 
-            <div className="rounded-2xl bg-white p-6 shadow-sm">
-              <p className="text-xs font-bold uppercase tracking-widest text-main-dim">
-                VOLTIX COMMS INC.
+            <div className="rounded-2xl border border-ink/10 bg-surface p-6">
+              <p className="text-xs font-bold uppercase tracking-widest text-main">
+                VOLTEX COMMS INC.
               </p>
               <p className="mt-2 text-sm text-ink-soft">
                 1320 S Michigan Ave, Chicago, IL 60605, USA

@@ -19,7 +19,7 @@ function TrustItem({ icon, text }: { icon: string; text: string }) {
 
 export default function TrustStrip() {
   return (
-    <section className="bg-white py-16">
+    <section className="bg-paper py-16">
       <div className="auto-container">
         <h2 className="text-center text-2xl font-bold text-ink sm:text-3xl text-balance">
           Switch to better broadband in this new year
