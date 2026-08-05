@@ -18,20 +18,19 @@ export async function POST(request: Request) {
     typeof body.name !== "string" ||
     typeof body.email !== "string" ||
     typeof body.phone !== "string" ||
-    typeof body.zip !== "string" ||
     typeof body.message !== "string" ||
     !body.name.trim() ||
     !body.email.trim() ||
-    !body.message.trim()
+    !body.message.trim() ||
+    body.consent !== "on"
   ) {
     return NextResponse.json({ ok: false, error: "Missing required fields." }, { status: 400 });
   }
 
-  const { name, email, phone, zip, message } = body as {
+  const { name, email, phone, message } = body as {
     name: string;
     email: string;
     phone: string;
-    zip: string;
     message: string;
   };
 
@@ -61,7 +60,7 @@ export async function POST(request: Request) {
         `Name: ${name}`,
         `Email: ${email}`,
         `Phone: ${phone}`,
-        `Zip Code: ${zip}`,
+        "Contact consent: given",
         "",
         "Message:",
         message,
@@ -71,7 +70,7 @@ export async function POST(request: Request) {
           <tr><td><strong>Name</strong></td><td>${escapeHtml(name)}</td></tr>
           <tr><td><strong>Email</strong></td><td>${escapeHtml(email)}</td></tr>
           <tr><td><strong>Phone</strong></td><td>${escapeHtml(phone)}</td></tr>
-          <tr><td><strong>Zip Code</strong></td><td>${escapeHtml(zip)}</td></tr>
+          <tr><td><strong>Contact consent</strong></td><td>Given</td></tr>
         </table>
         <p><strong>Message</strong></p>
         <p>${escapeHtml(message).replace(/\n/g, "<br>")}</p>

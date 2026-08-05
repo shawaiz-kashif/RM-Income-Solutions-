@@ -13,6 +13,7 @@ type ContactFormProps = {
 
 export default function ContactForm({ embedded = false, onBack }: ContactFormProps) {
   const [status, setStatus] = useState<Status>("idle");
+  const [consented, setConsented] = useState(false);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -29,6 +30,7 @@ export default function ContactForm({ embedded = false, onBack }: ContactFormPro
       if (!res.ok) throw new Error("Request failed");
       setStatus("success");
       form.reset();
+      setConsented(false);
     } catch {
       setStatus("error");
     }
@@ -41,7 +43,7 @@ export default function ContactForm({ embedded = false, onBack }: ContactFormPro
   if (status === "success") {
     return (
       <div className={`${embedded ? "flex h-full flex-col" : ""} items-center justify-center text-center ${wrapperClass}`}>
-        {onBack && (
+        {onBack && !embedded && (
           <button
             type="button"
             onClick={onBack}
@@ -73,7 +75,7 @@ export default function ContactForm({ embedded = false, onBack }: ContactFormPro
 
   return (
     <form onSubmit={handleSubmit} className={wrapperClass}>
-      {onBack && (
+      {onBack && !embedded && (
         <button
           type="button"
           onClick={onBack}
@@ -83,8 +85,7 @@ export default function ContactForm({ embedded = false, onBack }: ContactFormPro
         </button>
       )}
 
-
-      <div className={`mt-4 grid gap-3 sm:grid-cols-2 ${embedded ? "" : "sm:mt-6 sm:gap-5"}`}>
+      <div className={`grid gap-3 sm:grid-cols-2 ${embedded ? "mt-1" : "mt-4 sm:mt-6 sm:gap-5"}`}>
         <div className="sm:col-span-1">
           <label htmlFor="name" className="text-xs font-semibold uppercase tracking-wide text-ink-soft">
             Name
@@ -115,7 +116,7 @@ export default function ContactForm({ embedded = false, onBack }: ContactFormPro
           />
         </div>
 
-        <div className="sm:col-span-1">
+        <div className="sm:col-span-2">
           <label htmlFor="phone" className="text-xs font-semibold uppercase tracking-wide text-ink-soft">
             Phone
           </label>
@@ -127,23 +128,6 @@ export default function ContactForm({ embedded = false, onBack }: ContactFormPro
             autoComplete="tel"
             className="mt-1.5 w-full rounded-lg border border-ink/15 px-3 py-2.5 text-sm text-ink outline-none transition-colors focus:border-main-dim sm:mt-2 sm:px-4 sm:py-3"
             placeholder="(555) 123-4567"
-          />
-        </div>
-
-        <div className="sm:col-span-1">
-          <label htmlFor="zip" className="text-xs font-semibold uppercase tracking-wide text-ink-soft">
-            Zip Code
-          </label>
-          <input
-            id="zip"
-            name="zip"
-            type="text"
-            inputMode="numeric"
-            pattern="[0-9]{5}(-[0-9]{4})?"
-            required
-            autoComplete="postal-code"
-            className="mt-1.5 w-full rounded-lg border border-ink/15 px-3 py-2.5 text-sm text-ink outline-none transition-colors focus:border-main-dim sm:mt-2 sm:px-4 sm:py-3"
-            placeholder="60605"
           />
         </div>
 
@@ -160,6 +144,25 @@ export default function ContactForm({ embedded = false, onBack }: ContactFormPro
             placeholder="How can we help?"
           />
         </div>
+
+        <div className="sm:col-span-2">
+          <label className="flex cursor-pointer items-start gap-2.5">
+            <input
+              type="checkbox"
+              name="consent"
+              required
+              checked={consented}
+              onChange={(e) => setConsented(e.target.checked)}
+              className="mt-0.5 h-4 w-4 shrink-0 rounded border-ink/25 text-main-dim accent-main-dim focus:ring-main-dim"
+            />
+            <span className={`text-ink-soft ${embedded ? "text-[11px] leading-snug" : "text-xs leading-relaxed"}`}>
+              By checking this box, I confirm that I am voluntarily submitting
+              this form and expressly authorize Voltix Comms Inc. to contact
+              me regarding my inquiry, requested services, or account-related
+              matters.
+            </span>
+          </label>
+        </div>
       </div>
 
       {status === "error" && (
@@ -170,8 +173,8 @@ export default function ContactForm({ embedded = false, onBack }: ContactFormPro
 
       <button
         type="submit"
-        disabled={status === "submitting"}
-        className="mt-4 w-full min-h-11 rounded-full bg-main-dim px-6 py-3 text-sm font-bold text-white transition-all hover:brightness-110 disabled:opacity-60 sm:mt-6 sm:w-auto"
+        disabled={status === "submitting" || !consented}
+        className={`w-full min-h-11 rounded-full bg-main-dim px-6 py-3 text-sm font-bold text-white transition-all hover:brightness-110 disabled:opacity-60 ${embedded ? "mt-3" : "mt-4 sm:mt-6 sm:w-auto"}`}
       >
         {status === "submitting" ? "Sending…" : "Send Message"}
       </button>

@@ -15,8 +15,19 @@ export default function HeroLaptop() {
 
       {/* Laptop shell */}
       <div className="relative rounded-[28px] bg-gradient-to-b from-[#f1f1f3] to-[#dcdce0] p-3 shadow-2xl sm:p-4">
-        <div className="flex h-5 items-center justify-center">
+        {/* Bezel bar: lives outside the flipping screen, so the Back control
+            stays fixed here instead of scrolling away with the form. */}
+        <div className="relative flex h-6 items-center justify-center">
           <span className="h-1.5 w-1.5 rounded-full bg-black/15" aria-hidden />
+          {flipped && (
+            <button
+              type="button"
+              onClick={() => setFlipped(false)}
+              className="absolute left-1 top-1/2 -translate-y-1/2 flex items-center gap-1 rounded-full px-2 py-1 text-[11px] font-semibold text-ink-soft/80 transition-colors hover:text-main-dim"
+            >
+              ← Back
+            </button>
+          )}
         </div>
 
         {/* Screen: flip-card. The clipping/rounding lives on this OUTER frame,
@@ -24,7 +35,7 @@ export default function HeroLaptop() {
             that has transform-style:preserve-3d makes browsers flatten the
             3D children, breaking backface-visibility. */}
         <div className="[perspective:1800px]">
-          <div className="relative aspect-[16/11] w-full overflow-hidden rounded-lg bg-white shadow-inner">
+          <div className="relative aspect-[16/11.5] w-full overflow-hidden rounded-lg bg-white shadow-inner">
             <div
               className={`relative h-full w-full transition-transform duration-700 ease-in-out [transform-style:preserve-3d] ${
                 flipped ? "[transform:rotateY(180deg)]" : ""
@@ -75,7 +86,7 @@ export default function HeroLaptop() {
 
               {/* Back face */}
               <div className="absolute inset-0 overflow-y-auto [backface-visibility:hidden] [transform:rotateY(180deg)]">
-                <ContactForm embedded onBack={() => setFlipped(false)} />
+                <ContactForm embedded />
               </div>
             </div>
           </div>
