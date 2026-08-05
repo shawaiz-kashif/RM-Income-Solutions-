@@ -1,4 +1,14 @@
 import { NextResponse } from "next/server";
+import nodemailer from "nodemailer";
+
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
@@ -17,8 +27,60 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "Missing required fields." }, { status: 400 });
   }
 
-  // TODO: wire this up to an email/CRM provider (e.g. Resend, SendGrid) to actually deliver the message.
-  console.log("New contact form submission:", body);
+  const { name, email, phone, zip, message } = body as {
+    name: string;
+    email: string;
+    phone: string;
+    zip: string;
+    message: string;
+  };
 
-  return NextResponse.json({ ok: true });
+  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_RECEIVER } = process.env;
+
+  if (!SMTP_HOST || !SMTP_PORT || !SMTP_USER || !SMTP_PASS || !SMTP_RECEIVER) {
+    console.error("Contact form: SMTP environment variables are not fully configured.");
+    return NextResponse.json({ ok: false, error: "Email is not configured." }, { status: 500 });
+  }
+
+  const port = Number(SMTP_PORT);
+
+  try {
+    const transporter = nodemailer.createTransport({
+      host: SMTP_HOST,
+      port,
+      secure: port === 465,
+      auth: { user: SMTP_USER, pass: SMTP_PASS },
+    });
+
+    await transporter.sendMail({
+      from: `"Voltix Website" <${SMTP_USER}>`,
+      to: SMTP_RECEIVER,
+      replyTo: email,
+      subject: `New contact form submission from ${name}`,
+      text: [
+        `Name: ${name}`,
+        `Email: ${email}`,
+        `Phone: ${phone}`,
+        `Zip Code: ${zip}`,
+        "",
+        "Message:",
+        message,
+      ].join("\n"),
+      html: `
+        <table style="font-family: sans-serif; font-size: 14px;">
+          <tr><td><strong>Name</strong></td><td>${escapeHtml(name)}</td></tr>
+          <tr><td><strong>Email</strong></td><td>${escapeHtml(email)}</td></tr>
+          <tr><td><strong>Phone</strong></td><td>${escapeHtml(phone)}</td></tr>
+          <tr><td><strong>Zip Code</strong></td><td>${escapeHtml(zip)}</td></tr>
+        </table>
+        <p><strong>Message</strong></p>
+        <p>${escapeHtml(message).replace(/\n/g, "<br>")}</p>
+      `,
+    });
+
+    return NextResponse.json({ ok: true });
+  } catch (error) {
+    console.error("Contact form: failed to send email.", error);
+    return NextResponse.json({ ok: false, error: "Failed to send message." }, { status: 500 });
+  }
 }
