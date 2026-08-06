@@ -11,7 +11,7 @@ const NAV_LINKS = [
   { href: "#contact", label: "Contact" },
 ];
 
-const PHONE = { display: "+1 217-668-4400", href: "tel:+12176684400" };
+const PHONE = { display: "+1 833-442-9608", href: "tel:+18334429608" };
 
 function PhoneIcon({ className }: { className?: string }) {
   return (

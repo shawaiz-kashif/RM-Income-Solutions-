@@ -54,7 +54,7 @@ export default function PrivacyPolicy() {
           any message we send, or withdraw consent to calls or emails by
           contacting us at{" "}
           <a href="mailto:Contact@voltixcomms.com">Contact@voltixcomms.com</a>{" "}
-          or <a href="tel:+12176684400">+1 217-668-4400</a>. Withdrawing
+          or <a href="tel:+18334429608">+1 833-442-9608</a>. Withdrawing
           consent does not affect the lawfulness of communications sent
           before your request.
         </p>
@@ -104,7 +104,7 @@ export default function PrivacyPolicy() {
         <p>
           Questions about this Privacy Policy can be sent to{" "}
           <a href="mailto:Contact@voltixcomms.com">Contact@voltixcomms.com</a>{" "}
-          or by calling <a href="tel:+12176684400">+1 217-668-4400</a>.
+          or by calling <a href="tel:+18334429608">+1 833-442-9608</a>.
         </p>
       </section>
     </LegalPage>

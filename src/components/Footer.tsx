@@ -51,8 +51,8 @@ export default function Footer() {
           <ul className="mt-5 space-y-3 text-sm text-ink-soft">
             <li>1320 S Michigan Ave, Chicago, IL 60605, USA</li>
             <li>
-              <a href="tel:+12176684400" className="hover:text-main transition-colors">
-                +1 217-668-4400
+              <a href="tel:+18334429608" className="hover:text-main transition-colors">
+                +1 833-442-9608
               </a>
             </li>
             <li>

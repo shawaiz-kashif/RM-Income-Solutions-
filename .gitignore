@@ -17,6 +17,10 @@
 /.next/
 /out/
 *.zip
+*.tar.gz
+
+# lead data (contains customer PII — never commit)
+/data/
 
 # production
 /build

@@ -104,7 +104,7 @@ export default function TermsOfService() {
           Questions about these Terms can be sent to{" "}
           <a href="mailto:Contact@voltixcomms.com">Contact@voltixcomms.com</a>{" "}
           or by calling{" "}
-          <a href="tel:+12176684400">+1 217-668-4400</a>.
+          <a href="tel:+18334429608">+1 833-442-9608</a>.
         </p>
       </section>
     </LegalPage>

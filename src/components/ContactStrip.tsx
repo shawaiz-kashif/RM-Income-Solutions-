@@ -1,8 +1,8 @@
 const QUICK_CONTACT = [
   {
     label: "CALL US",
-    value: "+1 217-668-4400",
-    href: "tel:+12176684400",
+    value: "+1 833-442-9608",
+    href: "tel:+18334429608",
   },
   {
     label: "GENERAL ENQUIRIES",
@@ -64,11 +64,11 @@ export default function ContactStrip() {
             </p>
             <div className="relative mt-7 flex flex-wrap items-center justify-center gap-3">
               <a
-                href="tel:+12176684400"
+                href="tel:+18334429608"
                 className="inline-flex items-center gap-2.5 rounded-full bg-main px-7 py-3.5 text-sm font-bold text-paper transition-all hover:-translate-y-0.5 hover:bg-main-light"
               >
                 <PhoneIcon className="h-4 w-4" />
-                +1 217-668-4400
+                +1 833-442-9608
               </a>
               <a
                 href="#pricing"

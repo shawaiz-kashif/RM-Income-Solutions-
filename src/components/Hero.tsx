@@ -48,10 +48,10 @@ export default function Hero() {
             </a>
           </div>
           <a
-            href="tel:+12176684400"
+            href="tel:+18334429608"
             className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-ink-soft transition-colors hover:text-main"
           >
-            Prefer to call? +1 217-668-4400
+            Prefer to call? +1 833-442-9608
           </a>
         </Reveal>
 

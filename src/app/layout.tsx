@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   title: "Voltex — Ultra Fast Unlimited Speed Internet",
   description:
     "Ethical, sustainable broadband internet provider. Fast, reliable fibre packages for your home.",
+  manifest: "/site.webmanifest",
 };
 
 export const viewport: Viewport = {

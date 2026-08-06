@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { appendLead } from "@/lib/leads";
 
 function escapeHtml(value: string) {
   return value
@@ -8,6 +9,66 @@ function escapeHtml(value: string) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
+}
+
+async function sendNotificationEmail(params: {
+  name: string;
+  email: string;
+  phone: string;
+  zip: string;
+  message: string;
+  leadsFile: Buffer;
+}) {
+  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_RECEIVER } = process.env;
+
+  if (!SMTP_HOST || !SMTP_PORT || !SMTP_USER || !SMTP_PASS || !SMTP_RECEIVER) {
+    throw new Error("SMTP environment variables are not fully configured.");
+  }
+
+  const port = Number(SMTP_PORT);
+  const transporter = nodemailer.createTransport({
+    host: SMTP_HOST,
+    port,
+    secure: port === 465,
+    auth: { user: SMTP_USER, pass: SMTP_PASS },
+  });
+
+  const { name, email, phone, zip, message, leadsFile } = params;
+
+  await transporter.sendMail({
+    from: `"Voltix Website" <${SMTP_USER}>`,
+    to: SMTP_RECEIVER,
+    replyTo: email,
+    subject: `New Contact Form Submission from ${name}`,
+    text: [
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Phone: ${phone}`,
+      `Zip Code: ${zip}`,
+      "Contact consent: given",
+      "",
+      "Message:",
+      message,
+    ].join("\n"),
+    html: `
+      <table style="font-family: sans-serif; font-size: 14px;">
+        <tr><td><strong>Name</strong></td><td>${escapeHtml(name)}</td></tr>
+        <tr><td><strong>Email</strong></td><td>${escapeHtml(email)}</td></tr>
+        <tr><td><strong>Phone</strong></td><td>${escapeHtml(phone)}</td></tr>
+        <tr><td><strong>Zip Code</strong></td><td>${escapeHtml(zip)}</td></tr>
+        <tr><td><strong>Contact consent</strong></td><td>Given</td></tr>
+      </table>
+      <p><strong>Message</strong></p>
+      <p>${escapeHtml(message).replace(/\n/g, "<br>")}</p>
+    `,
+    attachments: [
+      {
+        filename: "leads.xlsx",
+        content: leadsFile,
+        contentType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      },
+    ],
+  });
 }
 
 export async function POST(request: Request) {
@@ -37,54 +98,19 @@ export async function POST(request: Request) {
     message: string;
   };
 
-  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_RECEIVER } = process.env;
-
-  if (!SMTP_HOST || !SMTP_PORT || !SMTP_USER || !SMTP_PASS || !SMTP_RECEIVER) {
-    console.error("Contact form: SMTP environment variables are not fully configured.");
-    return NextResponse.json({ ok: false, error: "Email is not configured." }, { status: 500 });
+  let leadsFile: Buffer;
+  try {
+    leadsFile = await appendLead({ name, email, phone, zip, message });
+  } catch (error) {
+    console.error("Contact form: failed to save lead to leads.xlsx.", error);
+    return NextResponse.json({ ok: false, error: "Failed to save your submission." }, { status: 500 });
   }
-
-  const port = Number(SMTP_PORT);
 
   try {
-    const transporter = nodemailer.createTransport({
-      host: SMTP_HOST,
-      port,
-      secure: port === 465,
-      auth: { user: SMTP_USER, pass: SMTP_PASS },
-    });
-
-    await transporter.sendMail({
-      from: `"Voltix Website" <${SMTP_USER}>`,
-      to: SMTP_RECEIVER,
-      replyTo: email,
-      subject: `New contact form submission from ${name}`,
-      text: [
-        `Name: ${name}`,
-        `Email: ${email}`,
-        `Phone: ${phone}`,
-        `Zip Code: ${zip}`,
-        "Contact consent: given",
-        "",
-        "Message:",
-        message,
-      ].join("\n"),
-      html: `
-        <table style="font-family: sans-serif; font-size: 14px;">
-          <tr><td><strong>Name</strong></td><td>${escapeHtml(name)}</td></tr>
-          <tr><td><strong>Email</strong></td><td>${escapeHtml(email)}</td></tr>
-          <tr><td><strong>Phone</strong></td><td>${escapeHtml(phone)}</td></tr>
-          <tr><td><strong>Zip Code</strong></td><td>${escapeHtml(zip)}</td></tr>
-          <tr><td><strong>Contact consent</strong></td><td>Given</td></tr>
-        </table>
-        <p><strong>Message</strong></p>
-        <p>${escapeHtml(message).replace(/\n/g, "<br>")}</p>
-      `,
-    });
-
-    return NextResponse.json({ ok: true });
+    await sendNotificationEmail({ name, email, phone, zip, message, leadsFile });
   } catch (error) {
-    console.error("Contact form: failed to send email.", error);
-    return NextResponse.json({ ok: false, error: "Failed to send message." }, { status: 500 });
+    console.error("Contact form: failed to send notification email.", error);
   }
+
+  return NextResponse.json({ ok: true });
 }

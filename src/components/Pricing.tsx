@@ -72,7 +72,7 @@ export default function Pricing() {
             </ul>
 
             <a
-              href="tel:+12176684400"
+              href="tel:+18334429608"
               className="mt-8 rounded-full bg-main px-6 py-3 text-center text-sm font-bold text-paper transition-all hover:bg-main-light"
             >
               CHECK AVAILABILITY
