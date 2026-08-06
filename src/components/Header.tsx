@@ -54,10 +54,11 @@ export default function Header() {
         <div className="flex w-auto shrink-0 items-center lg:w-80">
           <a href="#home" className="relative block h-14 w-44 shrink-0 sm:h-16 sm:w-52 lg:h-28 lg:w-80">
             <Image
-              src="/voltex-logo.png"
+              src="/Final-logo.PNG"
               alt="Voltex Comm Inc"
               fill
               priority
+              sizes="(min-width: 1024px) 320px, (min-width: 640px) 208px, 176px"
               className="object-contain object-left"
             />
           </a>
@@ -79,7 +80,7 @@ export default function Header() {
         <div className="hidden w-80 items-center justify-end lg:flex">
           <a
             href={PHONE.href}
-            className="group relative flex shrink-0 items-center gap-3 overflow-hidden rounded-full bg-main pl-4 pr-6 py-3 text-paper shadow-lg shadow-main/20 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-main/30 hover:bg-main-light"
+            className="group relative flex shrink-0 items-center gap-3 overflow-hidden rounded-full bg-main pl-4 pr-6 py-2.5 text-paper shadow-lg shadow-main/20 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-main/30 hover:bg-main-light"
           >
             <span className="relative flex h-9 w-9 shrink-0 items-center justify-center">
               <span className="absolute inset-0 rounded-full bg-paper/20 animate-ping" aria-hidden />
@@ -87,8 +88,9 @@ export default function Header() {
                 <PhoneIcon className="h-4 w-4 text-paper" />
               </span>
             </span>
-            <span className="text-sm font-bold uppercase tracking-widest whitespace-nowrap">
-              Call now
+            <span className="flex flex-col items-start leading-tight whitespace-nowrap">
+              <span className="text-[13px] font-bold uppercase tracking-widest">Call now</span>
+              <span className="text-xs font-medium text-paper/80">{PHONE.display}</span>
             </span>
           </a>
         </div>

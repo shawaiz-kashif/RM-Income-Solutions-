@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Reveal from "./Reveal";
 
 const TESTIMONIALS = [
   {
@@ -45,16 +46,18 @@ export default function Testimonials() {
   return (
     <section className="bg-paper py-24">
       <div className="auto-container">
-        <h2 className="text-center text-3xl font-bold text-ink sm:text-4xl text-balance">
-          Award-winning broadband!
-        </h2>
+        <Reveal>
+          <h2 className="text-center text-3xl font-bold text-ink sm:text-4xl text-balance">
+            Award-winning broadband!
+          </h2>
+        </Reveal>
 
         <div className="mt-14 grid gap-6 lg:grid-cols-3">
           {TESTIMONIALS.map((t, i) => (
+            <Reveal key={t.title} delay={i * 90}>
             <div
-              key={t.title}
               onMouseEnter={() => setActive(i)}
-              className={`rounded-2xl border bg-surface p-8 transition-all ${
+              className={`rounded-2xl border bg-surface p-8 transition-all duration-300 hover:-translate-y-1 ${
                 active === i ? "border-main shadow-xl shadow-main/10" : "border-ink/10"
               }`}
             >
@@ -63,6 +66,7 @@ export default function Testimonials() {
               <p className="mt-3 text-sm text-ink-soft">{t.text}</p>
               <p className="mt-4 text-xs font-medium text-ink-soft/70">{t.date}</p>
             </div>
+            </Reveal>
           ))}
         </div>
       </div>

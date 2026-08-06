@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --color-main: #10b981;
-  --color-main-dim: #059669;
-  --color-main-light: #34d399;
+  --color-main: #23a854;
+  --color-main-dim: #167c3d;
+  --color-main-light: #4fcb6f;
   --color-accent: #06b6d4;
   --color-accent-dim: #0e7490;
-  --color-ink: #ffffff;
-  --color-ink-soft: #e7eaee;
-  --color-ink-dim: #4b5563;
-  --color-surface: #0d2018;
-  --color-paper: #071711;
-  --color-deep: #05130d;
+  --color-ink: #0b1a14;
+  --color-ink-soft: #495a52;
+  --color-ink-dim: #94a3ab;
+  --color-surface: #f4f8f6;
+  --color-paper: #ffffff;
+  --color-deep: #eef4f1;
   --color-rating: #fed928;
-  --color-line: rgba(255, 255, 255, 0.08);
+  --color-line: rgba(11, 26, 20, 0.08);
 }
 
 @theme inline {
@@ -58,8 +58,8 @@ h6 {
 
 /* Faint grid texture, echoing the reference hero's background pattern */
 .bg-grid-texture {
-  background-image: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(11, 26, 20, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 26, 20, 0.04) 1px, transparent 1px);
   background-size: 60px 60px;
 }
 

@@ -3,7 +3,7 @@ import Hero from "@/components/Hero";
 import ConnectionTypes from "@/components/ConnectionTypes";
 import Pricing from "@/components/Pricing";
 import TrustStrip from "@/components/TrustStrip";
-import SpeedTable from "@/components/SpeedTable";
+import HowItWorks from "@/components/HowItWorks";
 import Faq from "@/components/Faq";
 import Testimonials from "@/components/Testimonials";
 import ContactStrip from "@/components/ContactStrip";
@@ -18,7 +18,7 @@ export default function Home() {
         <ConnectionTypes />
         <Pricing />
         <TrustStrip />
-        <SpeedTable />
+        <HowItWorks />
         <Faq />
         <Testimonials />
         <ContactStrip />

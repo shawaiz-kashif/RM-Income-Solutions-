@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Reveal from "./Reveal";
 
 const ITEMS = [
   { icon: "/img/broadband-1.png", text: "Only a £2 out of contract increase" },
@@ -21,9 +22,11 @@ export default function TrustStrip() {
   return (
     <section className="bg-paper py-16">
       <div className="auto-container">
-        <h2 className="text-center text-2xl font-bold text-ink sm:text-3xl text-balance">
-          Switch to better broadband in this new year
-        </h2>
+        <Reveal>
+          <h2 className="text-center text-2xl font-bold text-ink sm:text-3xl text-balance">
+            Switch to better broadband in this new year
+          </h2>
+        </Reveal>
       </div>
 
       {/* Full-bleed, seamlessly looping marquee: the track renders the item

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Reveal from "./Reveal";
 
 const FAQS = [
   {
@@ -27,18 +28,20 @@ export default function Faq() {
   return (
     <section id="faq" className="bg-deep py-24">
       <div className="auto-container max-w-3xl">
-        <h2 className="text-center text-3xl font-bold text-white sm:text-4xl text-balance">
-          Asked Questions
-        </h2>
+        <Reveal>
+          <h2 className="text-center text-3xl font-bold text-ink sm:text-4xl text-balance">
+            Asked Questions
+          </h2>
+        </Reveal>
 
         <div className="mt-12 space-y-3">
           {FAQS.map((item, i) => {
             const isOpen = openIndex === i;
             return (
+              <Reveal key={item.q} delay={i * 70}>
               <div
-                key={item.q}
-                className={`overflow-hidden rounded-xl border transition-colors ${
-                  isOpen ? "border-main bg-white/5" : "border-white/10 bg-white/[0.03]"
+                className={`overflow-hidden rounded-xl border transition-all duration-300 hover:border-main/40 ${
+                  isOpen ? "border-main bg-main/5" : "border-ink/10 bg-paper"
                 }`}
               >
                 <button
@@ -50,23 +53,30 @@ export default function Faq() {
                   <span className="shrink-0 text-xs font-bold text-main">
                     QA:{String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="flex-1 text-sm font-semibold text-white">
+                  <span className="flex-1 text-sm font-semibold text-ink">
                     {item.q}
                   </span>
                   <span
-                    className={`shrink-0 text-white/60 transition-transform ${
+                    className={`shrink-0 text-ink-soft transition-transform ${
                       isOpen ? "rotate-180" : ""
                     }`}
                   >
                     ▾
                   </span>
                 </button>
-                {isOpen && (
-                  <div className="px-6 pb-6 pl-[4.25rem] text-sm leading-relaxed text-white/60">
-                    {item.a}
+                <div
+                  className={`grid transition-all duration-300 ease-out ${
+                    isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="px-6 pb-6 pl-[4.25rem] text-sm leading-relaxed text-ink-soft">
+                      {item.a}
+                    </div>
                   </div>
-                )}
+                </div>
               </div>
+              </Reveal>
             );
           })}
         </div>

@@ -1,4 +1,5 @@
 import ContactForm from "./ContactForm";
+import Reveal from "./Reveal";
 
 export default function Hero() {
   return (
@@ -12,14 +13,14 @@ export default function Hero() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 70% 50% at 20% 30%, rgba(16,185,129,0.10) 0%, transparent 70%), radial-gradient(ellipse 60% 50% at 80% 70%, rgba(6,182,212,0.08) 0%, transparent 60%)",
+            "radial-gradient(ellipse 70% 50% at 20% 30%, rgba(35,168,84,0.10) 0%, transparent 70%), radial-gradient(ellipse 60% 50% at 80% 70%, rgba(35,168,84,0.06) 0%, transparent 60%)",
         }}
         aria-hidden
       />
       <div className="bg-grid-texture pointer-events-none absolute inset-0" aria-hidden />
 
       <div className="auto-container relative grid items-start gap-12 lg:grid-cols-[1fr_460px]">
-        <div>
+        <Reveal>
           <h1 className="text-4xl font-bold leading-tight text-ink sm:text-5xl lg:text-6xl text-balance">
             Get Ultra Fast <span className="text-main">Unlimited Speed</span> Internet
           </h1>
@@ -52,9 +53,11 @@ export default function Hero() {
           >
             Prefer to call? +1 217-668-4400
           </a>
-        </div>
+        </Reveal>
 
-        <ContactForm variant="flashy" />
+        <Reveal delay={120}>
+          <ContactForm variant="flashy" />
+        </Reveal>
       </div>
     </section>
   );

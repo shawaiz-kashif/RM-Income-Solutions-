@@ -16,6 +16,8 @@ const QUICK_CONTACT = [
   },
 ];
 
+import Reveal from "./Reveal";
+
 function PhoneIcon({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
@@ -34,7 +36,7 @@ export default function ContactStrip() {
   return (
     <section id="contact" className="bg-paper py-20">
       <div className="auto-container">
-        <div className="mx-auto max-w-2xl text-center">
+        <Reveal className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-bold text-ink sm:text-4xl text-balance">
             Talk to us
           </h2>
@@ -42,15 +44,15 @@ export default function ContactStrip() {
             No time to dig around — send a quick message or reach us directly
             below.
           </p>
-        </div>
+        </Reveal>
 
         <div className="mt-12 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-          <div className="relative flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-ink/10 bg-surface p-10 text-center">
+          <Reveal className="relative flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-ink/10 bg-surface p-10 text-center">
             <div
               className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(90deg, rgba(16,185,129,0.08), transparent, rgba(6,182,212,0.08))",
+                  "linear-gradient(90deg, rgba(35,168,84,0.08), transparent, rgba(35,168,84,0.08))",
               }}
               aria-hidden
             />
@@ -75,14 +77,14 @@ export default function ContactStrip() {
                 Check Availability →
               </a>
             </div>
-          </div>
+          </Reveal>
 
           <div className="flex flex-col gap-6">
-            {QUICK_CONTACT.map((item) => (
+            {QUICK_CONTACT.map((item, i) => (
+              <Reveal key={item.label} delay={i * 80}>
               <a
-                key={item.label}
                 href={item.href}
-                className="rounded-2xl border border-ink/10 bg-surface p-6 transition-colors hover:border-main/25"
+                className="block rounded-2xl border border-ink/10 bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-main/25"
               >
                 <p className="text-xs font-bold uppercase tracking-widest text-main">
                   {item.label}
@@ -91,16 +93,19 @@ export default function ContactStrip() {
                   {item.value}
                 </p>
               </a>
+              </Reveal>
             ))}
 
-            <div className="rounded-2xl border border-ink/10 bg-surface p-6">
-              <p className="text-xs font-bold uppercase tracking-widest text-main">
-                VOLTEX COMMS INC.
-              </p>
-              <p className="mt-2 text-sm text-ink-soft">
-                1320 S Michigan Ave, Chicago, IL 60605, USA
-              </p>
-            </div>
+            <Reveal delay={QUICK_CONTACT.length * 80}>
+              <div className="rounded-2xl border border-ink/10 bg-surface p-6">
+                <p className="text-xs font-bold uppercase tracking-widest text-main">
+                  VOLTEX COMMS INC.
+                </p>
+                <p className="mt-2 text-base font-semibold text-ink">
+                  1320 S Michigan Ave, Chicago, IL 60605, USA
+                </p>
+              </div>
+            </Reveal>
           </div>
         </div>
       </div>

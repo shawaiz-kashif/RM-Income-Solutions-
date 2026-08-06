@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Reveal from "./Reveal";
 
 function ArrowIcon({ className }: { className?: string }) {
   return (
@@ -45,20 +46,22 @@ export default function ConnectionTypes() {
   return (
     <section id="services" className="bg-paper py-20">
       <div className="auto-container">
-        <h2 className="text-center text-3xl font-bold text-ink sm:text-4xl text-balance">
-          Choose your connection
-        </h2>
-        <p className="mx-auto mt-3 max-w-xl text-center text-ink-soft">
-          Every user has unique connectivity requirements — whether you need
-          blazing-fast speeds, reliable rural coverage, or flexible
-          connectivity on the go, we have the right fit for you.
-        </p>
+        <Reveal>
+          <h2 className="text-center text-3xl font-bold text-ink sm:text-4xl text-balance">
+            Choose your connection
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-center text-ink-soft">
+            Every user has unique connectivity requirements — whether you need
+            blazing-fast speeds, reliable rural coverage, or flexible
+            connectivity on the go, we have the right fit for you.
+          </p>
+        </Reveal>
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {CONNECTION_TYPES.map(({ title, image, text, cta }) => (
+          {CONNECTION_TYPES.map(({ title, image, text, cta }, i) => (
+            <Reveal key={title} delay={i * 90}>
             <div
-              key={title}
-              className="group overflow-hidden rounded-2xl bg-surface ring-1 ring-ink/10 transition-all duration-300 hover:-translate-y-1 hover:ring-main/25"
+              className="group overflow-hidden rounded-2xl bg-surface ring-1 ring-ink/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-ink/5 hover:ring-main/25"
             >
               <div className="relative aspect-[430/290] w-full overflow-hidden">
                 <Image
@@ -84,6 +87,7 @@ export default function ConnectionTypes() {
                 </a>
               </div>
             </div>
+            </Reveal>
           ))}
         </div>
       </div>

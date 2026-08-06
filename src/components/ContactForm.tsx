@@ -10,7 +10,7 @@ type ContactFormProps = {
 };
 
 const inputClass =
-  "mt-1.5 w-full rounded-lg border border-ink/15 bg-white/[0.03] px-3 py-2.5 text-sm text-ink outline-none transition-colors placeholder:text-ink-soft/50 focus:border-main focus:ring-4 focus:ring-main/10 sm:mt-2 sm:px-4 sm:py-3";
+  "mt-1.5 w-full rounded-lg border border-ink/15 bg-ink/[0.03] px-3 py-2.5 text-sm text-ink outline-none transition-colors placeholder:text-ink-soft/50 focus:border-main focus:ring-4 focus:ring-main/10 sm:mt-2 sm:px-4 sm:py-3";
 
 const legalLinkClass = "text-main underline underline-offset-2 hover:text-main-light";
 
@@ -147,7 +147,7 @@ export default function ContactForm({ variant = "default" }: ContactFormProps) {
           />
         </div>
 
-        <div className="sm:col-span-2">
+        <div className="sm:col-span-1">
           <label htmlFor="phone" className="text-xs font-semibold uppercase tracking-wide text-ink-soft">
             Phone
           </label>
@@ -159,6 +159,24 @@ export default function ContactForm({ variant = "default" }: ContactFormProps) {
             autoComplete="tel"
             className={inputClass}
             placeholder="(555) 123-4567"
+          />
+        </div>
+
+        <div className="sm:col-span-1">
+          <label htmlFor="zip" className="text-xs font-semibold uppercase tracking-wide text-ink-soft">
+            Zip Code
+          </label>
+          <input
+            id="zip"
+            name="zip"
+            type="text"
+            inputMode="numeric"
+            pattern="\d{5}"
+            maxLength={5}
+            required
+            autoComplete="postal-code"
+            className={inputClass}
+            placeholder="60605"
           />
         </div>
 
@@ -184,7 +202,7 @@ export default function ContactForm({ variant = "default" }: ContactFormProps) {
               required
               checked={consented}
               onChange={(e) => setConsented(e.target.checked)}
-              className="mt-0.5 h-4 w-4 shrink-0 rounded border-ink/25 bg-white/[0.03] text-main accent-main focus:ring-main"
+              className="mt-0.5 h-4 w-4 shrink-0 rounded border-ink/25 bg-ink/[0.03] text-main accent-main focus:ring-main"
             />
             <span className="text-[11px] leading-relaxed text-ink-soft">
               <ConsentText />
