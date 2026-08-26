@@ -31,7 +31,7 @@ function ConsentText() {
       </a>
       . You expressly consent to receive communications about home internet
       services — including autodialed or prerecorded/artificial voice calls,
-      SMS/text messages, and emails — from Voltex Comms Inc at the number and
+      SMS/text messages, and emails — from RM Income Solution Inc at the number and
       email you provided, even if your number is on a state or federal Do Not
       Call registry. Consent is not required as a condition of purchase.
       Message frequency may vary; message and data rates may apply. Reply
@@ -83,8 +83,8 @@ export default function ContactForm({ variant = "default" }: ContactFormProps) {
         </div>
         <h3 className="mt-5 text-xl font-semibold text-ink">Message sent</h3>
         <p className="mt-2 max-w-xs text-sm text-ink-soft">
-          Thanks for reaching out — a member of the Voltex team will get back
-          to you shortly.
+          Thanks for reaching out — a member of the RM Income Solution team
+          will get back to you shortly.
         </p>
         <button
           type="button"
@@ -176,7 +176,7 @@ export default function ContactForm({ variant = "default" }: ContactFormProps) {
             required
             autoComplete="postal-code"
             className={inputClass}
-            placeholder="60605"
+            placeholder="60613"
           />
         </div>
 

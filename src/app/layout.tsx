@@ -15,14 +15,14 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Voltex — Ultra Fast Unlimited Speed Internet",
+  title: "RM Income Solution Inc — Ultra Fast Unlimited Speed Internet",
   description:
     "Ethical, sustainable broadband internet provider. Fast, reliable fibre packages for your home.",
   manifest: "/site.webmanifest",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#0a1628",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

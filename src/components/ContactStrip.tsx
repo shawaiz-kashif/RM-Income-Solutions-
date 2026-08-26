@@ -1,18 +1,18 @@
 const QUICK_CONTACT = [
   {
     label: "CALL US",
-    value: "+1 833-442-9608",
-    href: "tel:+18334429608",
+    value: "+1 833-442-7620",
+    href: "tel:+18334427620",
   },
   {
     label: "GENERAL ENQUIRIES",
-    value: "Contact@voltixcomms.com",
-    href: "mailto:Contact@voltixcomms.com",
+    value: "Contact@rmincomsolution.com",
+    href: "mailto:Contact@rmincomsolution.com",
   },
   {
     label: "PLACE AN ORDER",
-    value: "Order@voltixcomms.com",
-    href: "mailto:Order@voltixcomms.com",
+    value: "Order@rmincomsolution.com",
+    href: "mailto:Order@rmincomsolution.com",
   },
 ];
 
@@ -52,7 +52,7 @@ export default function ContactStrip() {
               className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(90deg, rgba(35,168,84,0.08), transparent, rgba(35,168,84,0.08))",
+                  "linear-gradient(90deg, rgba(26,95,214,0.08), transparent, rgba(26,95,214,0.08))",
               }}
               aria-hidden
             />
@@ -60,15 +60,15 @@ export default function ContactStrip() {
               Ready to <span className="text-main">Upgrade</span> Your Internet?
             </h3>
             <p className="relative mt-3 max-w-md text-sm text-ink-soft sm:text-base">
-              Plans starting at $35/mo. No contracts. Check availability now.
+              Starting Price Upto $35/mo. No contracts. Check availability now.
             </p>
             <div className="relative mt-7 flex flex-wrap items-center justify-center gap-3">
               <a
-                href="tel:+18334429608"
+                href="tel:+18334427620"
                 className="inline-flex items-center gap-2.5 rounded-full bg-main px-7 py-3.5 text-sm font-bold text-paper transition-all hover:-translate-y-0.5 hover:bg-main-light"
               >
                 <PhoneIcon className="h-4 w-4" />
-                +1 833-442-9608
+                +1 833-442-7620
               </a>
               <a
                 href="#pricing"
@@ -82,27 +82,27 @@ export default function ContactStrip() {
           <div className="flex flex-col gap-6">
             {QUICK_CONTACT.map((item, i) => (
               <Reveal key={item.label} delay={i * 80}>
-              <a
-                href={item.href}
-                className="block rounded-2xl border border-ink/10 bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-main/25"
-              >
-                <p className="text-xs font-bold uppercase tracking-widest text-main">
-                  {item.label}
-                </p>
-                <p className="mt-2 text-base font-semibold text-ink">
-                  {item.value}
-                </p>
-              </a>
+                <a
+                  href={item.href}
+                  className="block rounded-2xl border border-ink/10 bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-main/25"
+                >
+                  <p className="text-xs font-bold uppercase tracking-widest text-main">
+                    {item.label}
+                  </p>
+                  <p className="mt-2 text-base font-semibold text-ink">
+                    {item.value}
+                  </p>
+                </a>
               </Reveal>
             ))}
 
             <Reveal delay={QUICK_CONTACT.length * 80}>
               <div className="rounded-2xl border border-ink/10 bg-surface p-6">
                 <p className="text-xs font-bold uppercase tracking-widest text-main">
-                  VOLTEX COMMS INC.
+                  RM INCOME SOLUTION INC.
                 </p>
                 <p className="mt-2 text-base font-semibold text-ink">
-                  1320 S Michigan Ave, Chicago, IL 60605, USA
+                  4311 N Ravenswood Ave Ste 231, Chicago, IL 60613, USA
                 </p>
               </div>
             </Reveal>

@@ -13,20 +13,26 @@ export default function Hero() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 70% 50% at 20% 30%, rgba(35,168,84,0.10) 0%, transparent 70%), radial-gradient(ellipse 60% 50% at 80% 70%, rgba(35,168,84,0.06) 0%, transparent 60%)",
+            "radial-gradient(ellipse 70% 50% at 20% 30%, rgba(26,95,214,0.10) 0%, transparent 70%), radial-gradient(ellipse 60% 50% at 80% 70%, rgba(26,95,214,0.06) 0%, transparent 60%)",
         }}
         aria-hidden
       />
-      <div className="bg-grid-texture pointer-events-none absolute inset-0" aria-hidden />
+      <div
+        className="bg-grid-texture pointer-events-none absolute inset-0"
+        aria-hidden
+      />
 
       <div className="auto-container relative grid items-start gap-12 lg:grid-cols-[1fr_460px]">
         <Reveal>
           <h1 className="text-4xl font-bold leading-tight text-ink sm:text-5xl lg:text-6xl text-balance">
-            Get Ultra Fast <span className="text-main">Unlimited Speed</span> Internet
+            Get Ultra Fast <span className="text-main">Unlimited Speed</span>{" "}
+            Internet
           </h1>
           <div className="mt-5 flex items-baseline gap-2">
-            <span className="text-base text-ink-soft">Plans starting at</span>
-            <span className="text-5xl font-black tracking-tight text-main sm:text-6xl">$35</span>
+            <span className="text-base text-ink-soft">Starting Price Upto</span>
+            <span className="text-5xl font-black tracking-tight text-main sm:text-6xl">
+              $35
+            </span>
             <span className="text-lg font-medium text-ink-soft">/mo</span>
           </div>
           <p className="mt-6 max-w-lg text-lg text-ink-soft">
@@ -48,10 +54,10 @@ export default function Hero() {
             </a>
           </div>
           <a
-            href="tel:+18334429608"
+            href="tel:+18334427620"
             className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-ink-soft transition-colors hover:text-main"
           >
-            Prefer to call? +1 833-442-9608
+            Prefer to call? +1 833-442-7620
           </a>
         </Reveal>
 

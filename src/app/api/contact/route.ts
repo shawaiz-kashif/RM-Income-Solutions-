@@ -36,7 +36,7 @@ async function sendNotificationEmail(params: {
   const { name, email, phone, zip, message, leadsFile } = params;
 
   await transporter.sendMail({
-    from: `"Voltix Website" <${SMTP_USER}>`,
+    from: `"RM Income Solution Website" <${SMTP_USER}>`,
     to: SMTP_RECEIVER,
     replyTo: email,
     subject: `New Contact Form Submission from ${name}`,

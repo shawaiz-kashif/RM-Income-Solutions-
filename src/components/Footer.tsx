@@ -14,18 +14,18 @@ export default function Footer() {
 
       <div className="auto-container relative grid gap-10 sm:grid-cols-2 lg:grid-cols-3 pb-14">
         <div>
-          <div className="relative inline-flex h-16 w-56 items-center rounded-xl bg-paper px-3 shadow-sm shadow-black/5">
+          <div className="relative h-16 w-56">
             <Image
-              src="/Final-logo.PNG"
-              alt="Voltex Comm Inc"
+              src="/logo2.png"
+              alt="RM Income Solution Inc"
               fill
               sizes="208px"
-              className="object-contain object-left p-2"
+              className="object-contain object-left"
             />
           </div>
           <p className="mt-5 text-sm text-ink-soft">
-            Voltex Comms Inc. — ethical, sustainable broadband connectivity
-            for every home.
+            RM Income Solution Inc. — ethical, sustainable broadband
+            connectivity for every home.
           </p>
         </div>
 
@@ -49,20 +49,20 @@ export default function Footer() {
             Contact Info
           </h3>
           <ul className="mt-5 space-y-3 text-sm text-ink-soft">
-            <li>1320 S Michigan Ave, Chicago, IL 60605, USA</li>
+            <li>4311 N Ravenswood Ave Ste 231, Chicago, IL 60613, USA</li>
             <li>
-              <a href="tel:+18334429608" className="hover:text-main transition-colors">
-                +1 833-442-9608
+              <a href="tel:+18334427620" className="hover:text-main transition-colors">
+                +1 833-442-7620
               </a>
             </li>
             <li>
-              <a href="mailto:Contact@voltixcomms.com" className="hover:text-main transition-colors">
-                Contact@voltixcomms.com
+              <a href="mailto:Contact@rmincomsolution.com" className="hover:text-main transition-colors">
+                Contact@rmincomsolution.com
               </a>
             </li>
             <li>
-              <a href="mailto:Order@voltixcomms.com" className="hover:text-main transition-colors">
-                Order@voltixcomms.com
+              <a href="mailto:Order@rmincomsolution.com" className="hover:text-main transition-colors">
+                Order@rmincomsolution.com
               </a>
             </li>
           </ul>
@@ -70,7 +70,7 @@ export default function Footer() {
       </div>
 
       <div className="auto-container relative flex flex-col items-center justify-between gap-4 border-t border-ink/10 pt-6 text-xs text-ink-soft sm:flex-row">
-        <p>© {new Date().getFullYear()} Voltex Comms Inc. All Rights Reserved.</p>
+        <p>© {new Date().getFullYear()} RM Income Solution Inc. All Rights Reserved.</p>
         <div className="flex gap-6">
           <a href="/terms-of-service" className="hover:text-main transition-colors">Terms and conditions</a>
           <a href="/privacy-policy" className="hover:text-main transition-colors">Privacy policy</a>

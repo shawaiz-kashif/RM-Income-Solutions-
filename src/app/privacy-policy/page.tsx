@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — Voltex Comms Inc.",
+  title: "Privacy Policy — RM Income Solution Inc.",
 };
 
 export default function PrivacyPolicy() {
@@ -38,7 +38,7 @@ export default function PrivacyPolicy() {
           <a href="/e-sign-disclosure">E-Sign Disclosure</a>. You expressly
           consent to receive communications about home internet services
           &mdash; including autodialed or prerecorded/artificial voice
-          calls, SMS/text messages, and emails &mdash; from Voltex Comms Inc
+          calls, SMS/text messages, and emails &mdash; from RM Income Solution Inc
           at the number and email you provided, even if your number is on a
           state or federal Do Not Call registry. Consent is not required as
           a condition of purchase. Message frequency may vary; message and
@@ -53,8 +53,8 @@ export default function PrivacyPolicy() {
           You can opt out of text messages at any time by replying STOP to
           any message we send, or withdraw consent to calls or emails by
           contacting us at{" "}
-          <a href="mailto:Contact@voltixcomms.com">Contact@voltixcomms.com</a>{" "}
-          or <a href="tel:+18334429608">+1 833-442-9608</a>. Withdrawing
+          <a href="mailto:Contact@rmincomsolution.com">Contact@rmincomsolution.com</a>{" "}
+          or <a href="tel:+18334427620">+1 833-442-7620</a>. Withdrawing
           consent does not affect the lawfulness of communications sent
           before your request.
         </p>
@@ -103,8 +103,8 @@ export default function PrivacyPolicy() {
         <h2>9. Contact Us</h2>
         <p>
           Questions about this Privacy Policy can be sent to{" "}
-          <a href="mailto:Contact@voltixcomms.com">Contact@voltixcomms.com</a>{" "}
-          or by calling <a href="tel:+18334429608">+1 833-442-9608</a>.
+          <a href="mailto:Contact@rmincomsolution.com">Contact@rmincomsolution.com</a>{" "}
+          or by calling <a href="tel:+18334427620">+1 833-442-7620</a>.
         </p>
       </section>
     </LegalPage>

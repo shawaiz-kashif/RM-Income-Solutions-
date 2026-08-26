@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 
 export const metadata: Metadata = {
-  title: "Terms of Service — Voltex Comms Inc.",
+  title: "Terms of Service — RM Income Solution Inc.",
 };
 
 export default function TermsOfService() {
@@ -12,7 +12,7 @@ export default function TermsOfService() {
         <h2>1. Acceptance of Terms</h2>
         <p>
           By accessing this website or subscribing to internet service from
-          Voltex Comms Inc. (&ldquo;Voltex,&rdquo; &ldquo;we,&rdquo;
+          RM Income Solution Inc. (&ldquo;RM Income Solution,&rdquo; &ldquo;we,&rdquo;
           &ldquo;us,&rdquo; or &ldquo;our&rdquo;), you agree to be bound by
           these Terms of Service. If you do not agree to these terms, please
           do not use our website or services.
@@ -22,7 +22,7 @@ export default function TermsOfService() {
       <section>
         <h2>2. Our Service</h2>
         <p>
-          Voltex provides residential and business internet connectivity,
+          RM Income Solution provides residential and business internet connectivity,
           including fibre, cable, satellite, and wireless plans. Available
           speeds, technologies, and pricing vary by address and are confirmed
           at the time of order. Service is provided on a month-to-month
@@ -34,7 +34,7 @@ export default function TermsOfService() {
         <h2>3. Account &amp; Eligibility</h2>
         <p>
           You must be at least 18 years old and able to enter into a binding
-          contract to subscribe to Voltex service. You are responsible for
+          contract to subscribe to RM Income Solution service. You are responsible for
           keeping your account and contact information accurate and current.
         </p>
       </section>
@@ -83,7 +83,7 @@ export default function TermsOfService() {
       <section>
         <h2>8. Limitation of Liability</h2>
         <p>
-          To the fullest extent permitted by law, Voltex is not liable for
+          To the fullest extent permitted by law, RM Income Solution is not liable for
           indirect, incidental, or consequential damages arising from your
           use of, or inability to use, our services.
         </p>
@@ -102,9 +102,9 @@ export default function TermsOfService() {
         <h2>10. Contact Us</h2>
         <p>
           Questions about these Terms can be sent to{" "}
-          <a href="mailto:Contact@voltixcomms.com">Contact@voltixcomms.com</a>{" "}
+          <a href="mailto:Contact@rmincomsolution.com">Contact@rmincomsolution.com</a>{" "}
           or by calling{" "}
-          <a href="tel:+18334429608">+1 833-442-9608</a>.
+          <a href="tel:+18334427620">+1 833-442-7620</a>.
         </p>
       </section>
     </LegalPage>

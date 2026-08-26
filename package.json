@@ -1,10 +1,11 @@
 {
-  "name": "voltix",
+  "name": "rmincome",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/copy-standalone-assets.js",
     "start": "next start",
     "lint": "eslint"
   },

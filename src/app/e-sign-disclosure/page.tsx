@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 
 export const metadata: Metadata = {
-  title: "E-Sign Disclosure — Voltex Comms Inc.",
+  title: "E-Sign Disclosure — RM Income Solution Inc.",
 };
 
 export default function ESignDisclosure() {
@@ -11,8 +11,8 @@ export default function ESignDisclosure() {
       <section>
         <h2>1. Consent to Electronic Records</h2>
         <p>
-          By submitting a form on our website, you agree that Voltex Comms
-          Inc. may provide disclosures, agreements, and other communications
+          By submitting a form on our website, you agree that RM Income
+          Solution Inc. may provide disclosures, agreements, and other communications
           related to your inquiry or service electronically &mdash; by
           email, SMS, or on our website &mdash; instead of in paper form.
         </p>
@@ -33,8 +33,8 @@ export default function ESignDisclosure() {
         <p>
           You may withdraw your consent to receive electronic records at any
           time by contacting us at{" "}
-          <a href="mailto:Contact@voltixcomms.com">Contact@voltixcomms.com</a>{" "}
-          or <a href="tel:+18334429608">+1 833-442-9608</a>. Withdrawing
+          <a href="mailto:Contact@rmincomsolution.com">Contact@rmincomsolution.com</a>{" "}
+          or <a href="tel:+18334427620">+1 833-442-7620</a>. Withdrawing
           consent will not affect the validity of any electronic
           communications sent to you before we process your request.
         </p>

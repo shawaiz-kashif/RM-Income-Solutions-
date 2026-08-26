@@ -11,7 +11,7 @@ const NAV_LINKS = [
   { href: "#contact", label: "Contact" },
 ];
 
-const PHONE = { display: "+1 833-442-9608", href: "tel:+18334429608" };
+const PHONE = { display: "+1 833-442-7620", href: "tel:+18334427620" };
 
 function PhoneIcon({ className }: { className?: string }) {
   return (
@@ -54,8 +54,8 @@ export default function Header() {
         <div className="flex w-auto shrink-0 items-center lg:w-80">
           <a href="#home" className="relative block h-14 w-44 shrink-0 sm:h-16 sm:w-52 lg:h-28 lg:w-80">
             <Image
-              src="/Final-logo.PNG"
-              alt="Voltex Comm Inc"
+              src="/logo2.png"
+              alt="RM Income Solution Inc"
               fill
               priority
               sizes="(min-width: 1024px) 320px, (min-width: 640px) 208px, 176px"
@@ -98,7 +98,7 @@ export default function Header() {
         <div className="flex shrink-0 items-center gap-3 lg:hidden">
           <a
             href={PHONE.href}
-            aria-label={`Call Voltix at ${PHONE.display}`}
+            aria-label={`Call RM Income Solution Inc at ${PHONE.display}`}
             className="relative flex h-11 w-11 items-center justify-center rounded-full bg-main text-paper shadow-md shadow-main/20"
           >
             <span className="absolute inset-0 rounded-full bg-paper/20 animate-ping" aria-hidden />

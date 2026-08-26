@@ -2,7 +2,7 @@ import Image from "next/image";
 import Reveal from "./Reveal";
 
 const PLAN = {
-  title: "300 Mbps Fibre Broadband",
+  title: "Upto 1000 Mbps Fibre Broadband Internet",
   icon: "/img/price-1.png",
   priceOld: 60,
   priceNew: 35,
@@ -59,7 +59,9 @@ export default function Pricing() {
               <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-ink/10">
                 <div className="h-full w-3/4 rounded-full bg-main" />
               </div>
-              <p className="mt-1 text-sm font-semibold text-main">{PLAN.seconds}s</p>
+              <p className="mt-1 text-sm font-semibold text-main">
+                {PLAN.seconds}s
+              </p>
             </div>
 
             <ul className="mt-6 flex-1 space-y-2 text-sm text-ink-soft">
@@ -72,10 +74,10 @@ export default function Pricing() {
             </ul>
 
             <a
-              href="tel:+18334429608"
+              href="tel:+18334427620"
               className="mt-8 rounded-full bg-main px-6 py-3 text-center text-sm font-bold text-paper transition-all hover:bg-main-light"
             >
-              CHECK AVAILABILITY
+              Call Now
             </a>
           </div>
         </Reveal>
